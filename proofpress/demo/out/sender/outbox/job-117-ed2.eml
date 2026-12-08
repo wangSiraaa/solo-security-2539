@@ -2,8 +2,8 @@ From: editor@example.com
 To: press@example.net
 Subject: job-117 =?utf-8?b?5qCh5qC3IOesrOS6jOeJiO+8iOetvueroOa4heWNlemZhA==?=
  =?utf-8?b?77yJ?=
-Date: Sat, 28 Nov 2026 06:36:39 +0000
-Message-ID: <179584779976.551.4864391966926227305.proofpress@9649c0a868a8>
+Date: Tue, 08 Dec 2026 02:49:39 +0000
+Message-ID: <179669817934.791.6362391935901857152.proofpress@d6603456da52>
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="MIX-BOUNDARY"
 
@@ -99,8 +99,8 @@ Content-Disposition: attachment; filename="manifest.sig"
 Content-Type: application/octet-stream; name="manifest.sig"
 Content-Transfer-Encoding: base64
 
-F4o9a0qGB9hkfsTVvc5+rhFBzNDTq9me3YV3kHG8x7p1blvo8biSarhq91Zd952pRYKVl32kxBpq
-7flUw0KRBQ==
+FRML1kOKBivzEXdnpHhwAjfZNAF0sISpenAksb1+se2kaN1yoklEBYQ9ke1UCL970NFvBSnHx1YW
+0Y8ZnbUwBg==
 --MIX-BOUNDARY
 Content-Disposition: attachment; filename="page.png"
 Content-Type: image/png; name="page.png"

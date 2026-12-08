@@ -178,7 +178,10 @@ def process_eml(shop_dir, eml_path, out_dir):
     if not any(keys.verify(editor_pub, manifest_bytes, s) for s in sigs):
         raise Rejection("signature does not verify")
 
-    manifest_mod.check_manifest_structure(manifest)
+    try:
+        manifest_mod.check_manifest_structure(manifest)
+    except ValueError as e:
+        raise Rejection(str(e))
     job = jobs.get(manifest["job"])
     if job is None:
         raise Rejection("unknown job %r" % manifest["job"])
@@ -187,7 +190,12 @@ def process_eml(shop_dir, eml_path, out_dir):
                         "expects %s" % (manifest["edition"], job["edition"]))
     images_by_pos = match_pages(manifest, images)
     contract = _contract_by_id(shop_dir, job["contract"])
-    contract_mod.check_feasible(contract, manifest)
+    try:
+        # an infeasible contract rejects this one mail; it must not take
+        # the neighbouring (e.g. ordinary) mails down with it
+        contract_mod.check_feasible(contract, manifest)
+    except ValueError as e:
+        raise Rejection(str(e))
 
     label = "%s ED%s" % (manifest["job"].upper(), manifest["edition"])
     index = imposition.impose_book(manifest, images_by_pos, contract,

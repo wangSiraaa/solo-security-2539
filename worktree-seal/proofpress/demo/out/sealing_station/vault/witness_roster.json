@@ -1,0 +1,6 @@
+{
+ "w1": {
+  "pub_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAXUT53SzPp1jndRjdKIY8I4HowFwZVIHNfLlM710IASA=\n-----END PUBLIC KEY-----\n",
+  "on_duty": false
+ }
+}

@@ -15,6 +15,7 @@ derived sequence compared against the signed manifest.
 import json
 import os
 
+from . import contract as contract_mod
 from . import geom
 from .image import Img, load_png_file, normalized_hash, save_png_file
 
@@ -192,10 +193,39 @@ def fold_and_read(output_index_path, contract, manifest, approved_by_hash,
     sigs = []
     for sig_entry in index["signatures"]:
         main_sheet = sig_entry["sheets"][0]
+        # The physical insert sheets come from the delivered output, but
+        # *where they are bound* is a property of the contract currently
+        # under examination, not of the index (the index was written by a
+        # possibly different fold).  Re-binding the same physical leaves
+        # under a new contract must therefore change the reading proof.
+        c_sig = contract_mod.contract_for_signature(
+            contract, sig_entry["id"])
+        c_slots = sorted(
+            (i for i in c_sig.get("inserts", [])
+             if i["signature"] == sig_entry["id"]),
+            key=lambda i: i["after_leaf"])
+        index_inserts = sig_entry["inserts"]
+        total_leaves = sum(i.get("count", 1) for i in c_slots)
+        if total_leaves != len(index_inserts):
+            raise ValueError(
+                "contract places %d insert leaves in signature %s but the "
+                "delivered output holds %d"
+                % (total_leaves, sig_entry["id"], len(index_inserts)))
         inserts = []
-        for ins in sig_entry["inserts"]:
-            inserts.append({"after_leaf": ins["after_leaf"],
-                            "sheet": ins["sheets"][0]})
+        k = 0
+        grid_w, grid_h = geom.grid_dims_from_folds(main_sheet["folds"])
+        main_leaves = grid_w * grid_h
+        for slot in c_slots:
+            if not (1 <= slot["after_leaf"] <= main_leaves):
+                raise ValueError(
+                    "insert placement after leaf %d is outside signature %s "
+                    "(%d leaves)"
+                    % (slot["after_leaf"], sig_entry["id"], main_leaves))
+            for _ in range(slot.get("count", 1)):
+                delivered = index_inserts[k]
+                inserts.append({"after_leaf": slot["after_leaf"],
+                                "sheet": delivered["sheets"][0]})
+                k += 1
         sigs.append({"main": main_sheet, "inserts": inserts})
 
     (read_hashes, read_images), openings = _read_book(

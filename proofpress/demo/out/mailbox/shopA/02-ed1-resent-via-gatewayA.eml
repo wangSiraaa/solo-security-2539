@@ -1,8 +1,8 @@
 From: editor@example.com
 To: press@example.net
 Subject: job-117 =?utf-8?b?5qCh5qC3IOesrOS4gOeJiA==?=
-Date: Sat, 28 Nov 2026 06:36:39 +0000
-Message-ID: <179584779977.551.1489820177769739916.proofpress@9649c0a868a8>
+Date: Tue, 08 Dec 2026 02:49:39 +0000
+Message-ID: <179669817938.791.3369155494987705979.proofpress@d6603456da52>
 MIME-Version: 1.0
 X-Gateway: A/sevenbit: re-encoded, re-folded to 7bit
 Content-Type: multipart/mixed; boundary="MIX-BOUNDARY"
@@ -104,8 +104,8 @@ Content-Type: application/octet-stream;
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="manifest.sig"
 
-SKh8nnXhaZwK9TzkrKLatUM3gzvnJpFuw3iSkXlg48fKxP61PtxmD5dFZcew
-x4dVGtM/XZgiysLx1E7GGgfPCA==
+BUYZ26D2c2CmVeqcGL/198qqkigUqghzZC7ssndZ2syHng7ktps1rfbNxexv
+0uR087yPwdFHW9q9RcF1FF0QBg==
 --MIX-BOUNDARY
 Content-Type: image/png; name="page.png"
 Content-Transfer-Encoding: base64
